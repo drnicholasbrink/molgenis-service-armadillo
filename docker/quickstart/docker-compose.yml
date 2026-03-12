@@ -2,7 +2,7 @@
 services:
  armadillo:
    image: molgenis/molgenis-armadillo:latest
-   platform: linux/amd64
+   #platform: linux/amd64
    environment:
      LOGGING_CONFIG: 'classpath:logback-file.xml'
      AUDIT_LOG_PATH: '/app/logs/audit.log'
@@ -10,7 +10,7 @@ services:
      SPRING_RSERVER_URL: 'http://rserver:6311'
      DEBUG: "TRUE"
    ports:
-     - "8000:8080"
+     - "${ARMADILLO_HOST_PORT:-8001}:8080"
    volumes:
      - ./logs:/app/logs
      - ./data:/data
@@ -24,30 +24,37 @@ services:
 
  rserver:
    image: datashield/rock-base:latest
-   platform: linux/amd64
+   #platform: linux/amd64
    environment:
      DEBUG: "TRUE"
+     ROCK_ADMINISTRATOR_NAME: "administrator"
+     ROCK_ADMINISTRATOR_PASSWORD: "password"
+     ROCK_MANAGER_NAME: "manager"
+     ROCK_MANAGER_PASSWORD: "manager"
+     ROCK_USER_NAME: "user"
+     ROCK_USER_PASSWORD: "user"
    ports:
-     - "6311:6311"
+     - "${ARMADILLO_RSERVER_HOST_PORT:-6311}:6311"
    networks:
      - armadillo-net
 
  keycloak:
    image: quay.io/keycloak/keycloak:25.0.2
-   platform: linux/amd64
+   #platform: linux/amd64
    command:
      - start-dev
      - "--features=scripts"
      - "--health-enabled=true"
      - "--http-management-port=9000"
      - "--hostname=keycloak"
+     - "--hostname-strict=false"
      - "--import-realm"
    environment:
      KEYCLOAK_ADMIN: admin
      KEYCLOAK_ADMIN_PASSWORD: admin
    ports:
-     - "8080:8080"
-     - "9000:9000"   # Management port (health/metrics)
+     - "${ARMADILLO_KEYCLOAK_HOST_PORT:-8080}:8080"
+     - "${ARMADILLO_KEYCLOAK_MANAGEMENT_HOST_PORT:-9001}:9000"   # Management port (health/metrics)
 
    volumes:
      - ./keycloak/realms:/opt/keycloak/data/import

@@ -3,7 +3,7 @@ services:
   armadillo:
     hostname: armadillo
     ports:
-      - 8080:8080
+      - ${ARMADILLO_HOST_PORT:-8081}:8080
 
     build:
       context: '.'

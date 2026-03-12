@@ -27,13 +27,13 @@
   "oauth2DevicePollingInterval": 5,
   "enabled": true,
   "sslRequired": "external",
-  "registrationAllowed": false,
+  "registrationAllowed": true,
   "registrationEmailAsUsername": false,
   "rememberMe": false,
   "verifyEmail": false,
   "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
-  "resetPasswordAllowed": false,
+  "resetPasswordAllowed": true,
   "editUsernameAllowed": false,
   "bruteForceProtected": false,
   "permanentLockout": false,
@@ -481,19 +481,19 @@
       "clientId": "Armadillo",
       "name": "Armadillo-UI",
       "description": "",
-      "rootUrl": "http://localhost:8000",
-      "adminUrl": "http://localhost:8000",
-      "baseUrl": "http://localhost:8000",
+      "rootUrl": "http://localhost:8001",
+      "adminUrl": "http://localhost:8001",
+      "baseUrl": "http://localhost:8001",
       "surrogateAuthRequired": false,
       "enabled": true,
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
       "secret": "nAZS57Lj2BvHpcXXMFfyx5rqfnPd5BCu",
       "redirectUris": [
-        "http://localhost:8000/*"
+        "http://localhost:8001/*"
       ],
       "webOrigins": [
-        "http://localhost:8000"
+        "http://localhost:8001"
       ],
       "notBefore": 0,
       "bearerOnly": false,
@@ -509,7 +509,7 @@
         "oidc.ciba.grant.enabled": "false",
         "client.secret.creation.time": "1756200814",
         "backchannel.logout.session.required": "true",
-        "post.logout.redirect.uris": "http://localhost:8000/login/oauth2/code/*##http://armadillo:8080/login/oauth2/code/*",
+        "post.logout.redirect.uris": "http://localhost:8001/login/oauth2/code/*##http://armadillo:8080/login/oauth2/code/*",
         "oauth2.device.authorization.grant.enabled": "true",
         "backchannel.logout.revoke.offline.tokens": "false"
       },
@@ -536,19 +536,19 @@
       "clientId": "Armadillo-DeviceLogin",
       "name": "Armadillo-DeviceLogin",
       "description": "",
-      "rootUrl": "http://localhost:8000",
-      "adminUrl": "http://localhost:8000",
-      "baseUrl": "http://localhost:8000",
+      "rootUrl": "http://localhost:8001",
+      "adminUrl": "http://localhost:8001",
+      "baseUrl": "http://localhost:8001",
       "surrogateAuthRequired": false,
       "enabled": true,
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
       "secret": "**********",
       "redirectUris": [
-        "http://localhost:8000/*"
+        "http://localhost:8001/*"
       ],
       "webOrigins": [
-        "http://localhost:8000"
+        "http://localhost:8001"
       ],
       "notBefore": 0,
       "bearerOnly": false,
